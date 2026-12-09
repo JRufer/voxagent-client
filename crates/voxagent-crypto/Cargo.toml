@@ -1,0 +1,26 @@
+[package]
+name = "voxagent-crypto"
+description = "voxagent content encryption, key wrapping, session handshake and sealed framing (shared with clients)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+repository.workspace = true
+
+[dependencies]
+serde_json.workspace = true
+base64 = "0.22"
+chacha20poly1305 = "0.11"
+getrandom = "0.4"
+hex = "0.4"
+hkdf = "0.13"
+hpke = "0.15"
+serde.workspace = true
+sha2 = "0.11"
+thiserror.workspace = true
+uuid.workspace = true
+zeroize = "1.9"
+
+[lints]
+workspace = true

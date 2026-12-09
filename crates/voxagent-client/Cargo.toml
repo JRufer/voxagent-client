@@ -1,0 +1,25 @@
+[package]
+name = "voxagent-client"
+description = "Client for voxagent's sealed transport: attestation check, key release, sealed requests and event streams"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+repository.workspace = true
+
+[dependencies]
+base64 = "0.22"
+futures-util.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+voxagent-crypto.workspace = true
+zeroize = "1.9"
+
+[dev-dependencies]
+tokio.workspace = true
+
+[lints]
+workspace = true

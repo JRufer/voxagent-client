@@ -1,0 +1,52 @@
+# voxagent-client
+
+Client-side cryptography and transport for the hosted VoxCtrl agent service: what VoxCtrl
+(and other clients) need to talk to it end to end. Nothing here handles more than one
+user; the service itself is not in this repository.
+
+| Crate | What |
+|---|---|
+| `voxagent-crypto` | Content encryption (XChaCha20-Poly1305, per-table HKDF subkeys), DEK wrapping to device and recovery keys (HPKE, X-Wing: ML-KEM-768 + X25519), the session handshake, sealed request/response/event framing, and the test vectors |
+| `voxagent-client` | Async client: checks the server's attestation quote, releases the DEK over HPKE, sends sealed `/v1/*` requests and reads sealed event streams, and reconnects after `session_unknown` |
+
+## How a session works
+
+1. `POST /v2/session {nonce}` returns a session id, the enclave's X-Wing public key, its build
+   id and a quote whose report data starts with `SHA-256(nonce | key | build_id)`.
+2. The client verifies the quote, then HPKE-seals `{access_token, keys}` to the enclave key
+   and posts it to `POST /v2/session/{sid}/open`. Both sides derive one key per direction
+   from the HPKE exporter; the server answers with a sealed `{status: "open"}`.
+3. `POST /v2/sealed {sid, n, ct}` carries any `/v1/*` request; event streams come back as
+   SSE frames whose data is `{n, ct}`. Each counter is accepted once.
+
+Exact byte formats are in the crate docs (`content`, `wrap`, `session`, `sealed` modules).
+
+Only development test quotes are accepted today (`QuotePolicy::DevelopmentTestQuote`); TDX
+quote verification is coming.
+
+## Test vectors
+
+`crates/voxagent-crypto/vectors/v1.json` pins every format. Any other implementation (the
+Kotlin client in VoxCtrl Keys, for example) must open the content, wrap and session vectors
+and reproduce the content and sealed-frame ciphertexts. Regenerate after a deliberate format
+change with:
+
+```
+cargo run -p voxagent-crypto --example vectors > crates/voxagent-crypto/vectors/v1.json
+```
+
+## Use from VoxCtrl
+
+```toml
+voxagent-client = { git = "https://github.com/JRufer/voxagent-client", tag = "v0.1.0" }
+```
+
+## Development
+
+```
+cargo fmt --all --check
+cargo clippy --workspace --all-targets -- -D warnings
+cargo test --workspace
+```
+
+MIT licensed.

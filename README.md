@@ -37,8 +37,10 @@ cargo run -p voxagent-crypto --example vectors > crates/voxagent-crypto/vectors/
 
 ## Use from VoxCtrl
 
+Pin a commit (or a release tag once one exists):
+
 ```toml
-voxagent-client = { git = "https://github.com/JRufer/voxagent-client", tag = "v0.1.0" }
+voxagent-client = { git = "https://github.com/JRufer/voxagent-client", rev = "<commit>" }
 ```
 
 ## Development

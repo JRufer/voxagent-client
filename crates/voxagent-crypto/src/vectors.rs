@@ -8,7 +8,7 @@
 //! at minimum it must open them.
 
 use crate::session::{ReleasedKey, SessionOpen, client_open_with_rng, report_data, session_info};
-use crate::{SeededRng, content, sealed, wrap};
+use crate::{SeededRng, content, devices, sealed, wrap};
 use serde_json::{Value, json};
 use uuid::Uuid;
 
@@ -116,6 +116,18 @@ pub fn generate() -> Value {
         }));
     }
 
+    let rc_bytes: [u8; devices::RECOVERY_BYTES] = core::array::from_fn(|i| (i as u8) * 17);
+    let rc = devices::recovery_code_from_bytes(&rc_bytes);
+    let rc_pk = devices::recovery_keypair(&rc)
+        .map(|(_, pk)| wrap::public_key_bytes(&pk))
+        .unwrap_or_default();
+    let (_, pair_pk) = wrap::derive_keypair(b"voxagent vectors: new device");
+    let pair_pk = wrap::public_key_bytes(&pair_pk);
+    let devices_v = json!({
+        "recovery_bytes": h(&rc_bytes), "recovery_code": rc, "recovery_public_key": h(&rc_pk),
+        "device_public_key": h(&pair_pk), "pairing_code": devices::pairing_code(&pair_pk),
+    });
+
     json!({
         "version": 1,
         "notes": "Formats in voxagent-crypto docs. Hex strings unless named *_json or plaintext text.",
@@ -123,6 +135,7 @@ pub fn generate() -> Value {
         "wrap": wrap_v,
         "session": session_v,
         "sealed": sealed_v,
+        "devices": devices_v,
     })
 }
 
@@ -146,6 +159,24 @@ mod tests {
             generate(),
             "regenerate with: cargo run -p voxagent-crypto --example vectors > crates/voxagent-crypto/vectors/v1.json"
         );
+    }
+
+    #[test]
+    fn device_vectors_check() {
+        let d = &file()["devices"];
+        let code = d["recovery_code"].as_str().unwrap();
+        let rb: [u8; devices::RECOVERY_BYTES] = bytes(&d["recovery_bytes"]).try_into().unwrap();
+        assert_eq!(devices::recovery_code_from_bytes(&rb), code);
+        let (_, pk) = devices::recovery_keypair(code).unwrap();
+        assert_eq!(
+            wrap::public_key_bytes(&pk),
+            bytes(&d["recovery_public_key"])
+        );
+        let dpk = bytes(&d["device_public_key"]);
+        assert!(devices::pairing_code_matches(
+            d["pairing_code"].as_str().unwrap(),
+            &dpk
+        ));
     }
 
     #[test]

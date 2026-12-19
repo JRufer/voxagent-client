@@ -13,6 +13,7 @@
 //! must pass the same vectors.
 
 pub mod content;
+pub mod devices;
 pub mod sealed;
 pub mod session;
 pub mod wrap;

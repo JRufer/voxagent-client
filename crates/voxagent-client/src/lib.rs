@@ -19,6 +19,7 @@
 //! run's events. A `session_unknown` answer (the replica restarted or the session expired)
 //! makes the client run the handshake again and retry once.
 
+pub mod tdx;
 use std::sync::Arc;
 
 use base64::{Engine, engine::general_purpose::STANDARD as B64};
@@ -67,6 +68,9 @@ pub enum QuotePolicy {
         /// Required measurement, if any.
         measurement: Option<String>,
     },
+    /// A production server: an Intel TDX quote, verified to Intel's root and matched
+    /// against the published images ([`tdx`]).
+    Tdx(tdx::TdxPolicy),
 }
 
 /// Connection settings.
@@ -196,7 +200,7 @@ async fn server_error(res: reqwest::Response) -> Error {
     }
 }
 
-fn verify_quote(
+async fn verify_quote(
     policy: &QuotePolicy,
     q: &Quote,
     measurement: &str,
@@ -228,6 +232,20 @@ fn verify_quote(
                 return Err(Error::Attestation("unexpected measurement".into()));
             }
             Ok(())
+        }
+        QuotePolicy::Tdx(p) => {
+            if q.kind != "tdx" {
+                return Err(Error::Attestation(format!(
+                    "expected a TDX quote, got `{}`",
+                    q.kind
+                )));
+            }
+            let raw = B64
+                .decode(&q.quote)
+                .map_err(|_| Error::Attestation("malformed quote".into()))?;
+            tdx::check(p, &raw, report_data)
+                .await
+                .map_err(Error::Attestation)
         }
     }
 }
@@ -435,7 +453,7 @@ async fn handshake(http: &reqwest::Client, cfg: &Config) -> Result<Channel, Erro
         .decode(&start.enclave_public_key)
         .map_err(|_| Error::Attestation("malformed enclave key".into()))?;
     let rd = session::report_data(&nonce, &pk_bytes, &start.build_id);
-    verify_quote(&cfg.quote_policy, &start.quote, &start.measurement, &rd)?;
+    verify_quote(&cfg.quote_policy, &start.quote, &start.measurement, &rd).await?;
     let pk = wrap::public_key(&pk_bytes).map_err(|_| Error::Attestation("bad key".into()))?;
     let info = session::session_info(&start.sid, &nonce, &rd);
     let open = SessionOpen {

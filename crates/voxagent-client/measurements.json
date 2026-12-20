@@ -1,4 +1,4 @@
 {
-  "comment": "Published measurements of voxagent's production images. A client trusts a TDX quote only when its MRTD and RTMR0-2 (and RTMR3 when given) match one entry. Added with each release of the service; how they are made is in the service repository.",
+  "comment": "Published measurements of voxagent's production images. A client trusts a TDX quote only when its MRTD and RTMR0-2 (and RTMR3, or the dstack compose hash, when given) match one entry. Added with each release of the service; how they are made is in the service repository.",
   "tdx": []
 }

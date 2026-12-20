@@ -110,6 +110,9 @@ struct Quote {
     #[serde(rename = "type")]
     kind: String,
     quote: String,
+    /// dstack's runtime event log (JSON), for checking the app's compose hash.
+    #[serde(default)]
+    event_log: Option<String>,
 }
 
 #[derive(Deserialize)]
@@ -243,11 +246,49 @@ async fn verify_quote(
             let raw = B64
                 .decode(&q.quote)
                 .map_err(|_| Error::Attestation("malformed quote".into()))?;
-            tdx::check(p, &raw, report_data)
+            tdx::check(p, &raw, q.event_log.as_deref(), report_data)
                 .await
                 .map_err(Error::Attestation)
         }
     }
+}
+
+/// Read what a running server's TDX quote says (see [`tdx::measure_quote`]): an entry for
+/// `measurements.json` named `name`, and the platform's TCB status. Opens no session.
+///
+/// # Errors
+/// The server could not be reached, or its quote could not be checked.
+pub async fn measure(base_url: &str, name: &str) -> Result<(tdx::TdxMeasurement, String), Error> {
+    let http = reqwest::Client::new();
+    let base = base_url.trim_end_matches('/');
+    let mut nonce = [0u8; 32];
+    voxagent_crypto::random_bytes(&mut nonce).map_err(|_| Error::Crypto)?;
+    let res = http
+        .post(format!("{base}/v2/session"))
+        .json(&serde_json::json!({"nonce": B64.encode(nonce)}))
+        .send()
+        .await
+        .map_err(|e| http_err(&e))?;
+    if !res.status().is_success() {
+        return Err(server_error(res).await);
+    }
+    let start: StartReply = res.json().await.map_err(|e| http_err(&e))?;
+    if start.quote.kind != "tdx" {
+        return Err(Error::Attestation(format!(
+            "expected a TDX quote, got `{}`",
+            start.quote.kind
+        )));
+    }
+    let pk = B64
+        .decode(&start.enclave_public_key)
+        .map_err(|_| Error::Attestation("malformed enclave key".into()))?;
+    let raw = B64
+        .decode(&start.quote.quote)
+        .map_err(|_| Error::Attestation("malformed quote".into()))?;
+    let rd = session::report_data(&nonce, &pk, &start.build_id);
+    tdx::measure_quote(&raw, start.quote.event_log.as_deref(), &rd, name)
+        .await
+        .map_err(Error::Attestation)
 }
 
 impl SealedClient {

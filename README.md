@@ -21,8 +21,21 @@ user; the service itself is not in this repository.
 
 Exact byte formats are in the crate docs (`content`, `wrap`, `session`, `sealed` modules).
 
-Only development test quotes are accepted today (`QuotePolicy::DevelopmentTestQuote`); TDX
-quote verification is coming.
+Production servers send Intel TDX quotes. `QuotePolicy::Tdx` checks the quote's signature
+chain to Intel's root with `dcap-qvl` (collateral fetched from Intel PCS or a PCCS you name),
+refuses out-of-date TCB levels by default, checks the report data, and accepts only the
+measurements published in `crates/voxagent-client/measurements.json`. That list is empty until
+the first production image is published, so no production server is trusted yet.
+On dstack (Phala Cloud) an entry can also name a `compose_hash`: the client replays the event
+log the server sends to the quote's RTMR3 and matches the compose hash dstack logged.
+`cargo run -p voxagent-client --example measure -- <url> <name>` prints a running server's
+entry. `tests/data/dstack_quote_report.json` is dstack's CC0 sample quote.
+`QuotePolicy::DevelopmentTestQuote` is for development servers only and proves nothing.
+
+New devices (`voxagent_crypto::devices`): the first device shows a recovery code (128 bits,
+26 characters); the `recovery` copy of the data key is wrapped to a key pair derived from it.
+A new device shows a 12-character pairing code made from its public key; a device that holds
+the key compares it before wrapping the key to the new device, so a swapped key is caught.
 
 ## Test vectors
 

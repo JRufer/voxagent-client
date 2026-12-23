@@ -103,7 +103,13 @@ pub async fn check(
 /// The collateral for a TDX quote whose PCK chain is in the quote (certification data type
 /// 5, what TDX guests produce): CRLs, TCB info and QE identity from `base` (Intel's PCS, or
 /// a PCCS speaking the same v4 API).
-async fn fetch_collateral(base: &str, raw: &[u8]) -> Result<dcap_qvl::QuoteCollateralV3, String> {
+///
+/// # Errors
+/// What could not be read or fetched, in words.
+pub async fn fetch_collateral(
+    base: &str,
+    raw: &[u8],
+) -> Result<dcap_qvl::QuoteCollateralV3, String> {
     use scale::Decode;
     let quote = dcap_qvl::quote::Quote::decode(&mut &raw[..])
         .map_err(|_| "unreadable quote".to_string())?;

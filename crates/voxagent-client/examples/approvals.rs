@@ -88,14 +88,16 @@ fn current(path: &str) -> Result<Option<ApprovedList>, String> {
 }
 
 fn draft(change: impl FnOnce(&mut ApprovedList) -> Result<(), String>) -> Result<(), String> {
-    let now = chrono::DateTime::from_timestamp(
-        std::time::SystemTime::now()
-            .duration_since(std::time::UNIX_EPOCH)
-            .map_or(0, |d| d.as_secs().cast_signed()),
-        0,
-    )
-    .ok_or("the clock is wrong")?;
-    let time = |t: chrono::DateTime<chrono::Utc>| t.format("%Y-%m-%dT%H:%M:%SZ").to_string();
+    let time = |t: i64| {
+        time::OffsetDateTime::from_unix_timestamp(t)
+            .ok()
+            .and_then(|t| {
+                t.format(&time::format_description::well_known::Rfc3339)
+                    .ok()
+            })
+            .ok_or("the clock is wrong")
+    };
+    let now = now();
     let mut list = current(CURRENT)?.unwrap_or_else(|| ApprovedList {
         version: 1,
         serial: 0,
@@ -106,8 +108,8 @@ fn draft(change: impl FnOnce(&mut ApprovedList) -> Result<(), String>) -> Result
     });
     change(&mut list)?;
     list.serial += 1;
-    list.issued = time(now);
-    list.expires = time(now + chrono::TimeDelta::days(DAYS));
+    list.issued = time(now)?;
+    list.expires = time(now + DAYS * 86_400)?;
     list.validate()?;
     let text = serde_json::to_string_pretty(&list).map_err(|e| e.to_string())?;
     std::fs::write(NEXT, format!("{text}\n")).map_err(|e| format!("{NEXT}: {e}"))?;
@@ -121,10 +123,7 @@ fn check(days_left: i64, old: Option<&str>) -> Result<(), String> {
         return Ok(());
     };
     let (_, expires) = list.window()?;
-    let now = std::time::SystemTime::now()
-        .duration_since(std::time::UNIX_EPOCH)
-        .map_or(0, |d| d.as_secs().cast_signed());
-    let left = (expires - now) / 86_400;
+    let left = (expires - now()) / 86_400;
     println!("List {}, {left} days left. Approved:", list.serial);
     for b in &list.builds {
         println!("  {} {}", b.compose_hash.as_deref().unwrap_or("?"), b.name);
@@ -153,4 +152,11 @@ fn check(days_left: i64, old: Option<&str>) -> Result<(), String> {
         ));
     }
     Ok(())
+}
+
+/// Unix seconds.
+fn now() -> i64 {
+    std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map_or(0, |d| d.as_secs().cast_signed())
 }

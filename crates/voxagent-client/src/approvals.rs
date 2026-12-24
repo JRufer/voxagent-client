@@ -74,8 +74,8 @@ impl ApprovedList {
     /// One of them is not a time.
     pub fn window(&self) -> Result<(i64, i64), String> {
         let secs = |s: &str| {
-            chrono::DateTime::parse_from_rfc3339(s)
-                .map(|t| t.timestamp())
+            time::OffsetDateTime::parse(s, &time::format_description::well_known::Rfc3339)
+                .map(time::OffsetDateTime::unix_timestamp)
                 .map_err(|_| format!("`{s}` is not a time"))
         };
         Ok((secs(&self.issued)?, secs(&self.expires)?))

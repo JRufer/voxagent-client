@@ -10,7 +10,6 @@ repository.workspace = true
 
 [dependencies]
 base64 = "0.22"
-chrono = { version = "0.4", default-features = false, features = ["alloc"] }
 # Without its `std`/`report` features: those turn on serde_json's `preserve_order` for every
 # crate built with this one. Collateral is fetched here instead (`tdx.rs`).
 dcap-qvl = { version = "0.7.1", default-features = false, features = ["ring", "default-x509"] }
@@ -23,6 +22,7 @@ scale = { package = "parity-scale-codec", version = "3.7.5", default-features = 
 serde_json = { workspace = true, features = ["raw_value"] }
 sha2 = "0.11"
 thiserror.workspace = true
+time = { version = "0.3", default-features = false, features = ["formatting", "parsing"] }
 voxagent-crypto.workspace = true
 zeroize = "1.9"
 

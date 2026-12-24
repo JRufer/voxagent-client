@@ -2,3 +2,4 @@
 # `ssh-keygen`'s .pub file (ssh-ed25519 or sk-ssh-ed25519@openssh.com).
 # With none, the apps trust only the builds in measurements.json.
 # To replace a key, add the new one, release both apps, then remove the old one.
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMLQLr4wiQLdO5CK3F/YKu5oYxjjuBi7NJExLyA00kBA voxagent-approvals

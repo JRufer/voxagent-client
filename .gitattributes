@@ -1,0 +1,2 @@
+approvals/current.txt -text
+crates/voxagent-client/tests/data/approvals/*.txt -text

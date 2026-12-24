@@ -19,6 +19,7 @@
 //! run's events. A `session_unknown` answer (the replica restarted or the session expired)
 //! makes the client run the handshake again and retry once.
 
+pub mod approvals;
 pub mod tdx;
 use std::sync::Arc;
 

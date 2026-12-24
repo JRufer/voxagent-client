@@ -1,0 +1,28 @@
+# Checks the published approvals (approvals/README.md): on every change, and weekly so that
+# GitHub emails a failure well before they run out. GitHub pauses schedules after 60 days
+# without a commit; with 90-day lists the warning at 45 days left still comes first.
+name: Approvals
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 9 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: Swatinem/rust-cache@v2
+      - name: Check the signature, the serial and the days left
+        env:
+          BEFORE: ${{ github.event.pull_request.base.sha || github.event.before || github.sha }}
+          DAYS: ${{ github.event_name == 'schedule' && '45' || '0' }}
+        run: |
+          git show "$BEFORE:approvals/current.txt" > /tmp/before.txt || : > /tmp/before.txt
+          cargo run --locked -q -p voxagent-client --example approvals -- check "$DAYS" /tmp/before.txt

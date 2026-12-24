@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "serial": 2,
+  "issued": "2026-12-01T00:00:00Z",
+  "expires": "2027-03-01T00:00:00Z",
+  "builds": [
+    {
+      "name": "no app",
+      "mrtd": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "rtmr0": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "rtmr1": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "rtmr2": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    }
+  ],
+  "withdrawn": [
+    "1111111111111111111111111111111111111111111111111111111111111111"
+  ]
+}
+-----BEGIN SSH SIGNATURE-----
+U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAghSAGbJqRGvHsujOR9cv6Yrpv1V
+WOw3m4+F63rd8sxe4AAAASdm94YWdlbnQtYXBwcm92YWxzAAAAAAAAAAZzaGE1MTIAAABT
+AAAAC3NzaC1lZDI1NTE5AAAAQILZkPNWwgWjlJRGLsElRY0oIPW4D/kifmqS7ksCS6e9Z0
+kcdg+2sG6ZBY8fLLoK/gWu0PwCO7rbi4/NTb/plAQ=
+-----END SSH SIGNATURE-----

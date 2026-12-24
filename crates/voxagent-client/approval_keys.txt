@@ -1,0 +1,4 @@
+# The public keys that may sign approvals/current.txt, one per line, as in
+# `ssh-keygen`'s .pub file (ssh-ed25519 or sk-ssh-ed25519@openssh.com).
+# With none, the apps trust only the builds in measurements.json.
+# To replace a key, add the new one, release both apps, then remove the old one.

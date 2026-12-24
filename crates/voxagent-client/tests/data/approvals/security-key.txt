@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "serial": 3,
+  "issued": "2026-12-01T00:00:00Z",
+  "expires": "2027-03-01T00:00:00Z",
+  "builds": [
+    {
+      "name": "two",
+      "mrtd": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "rtmr0": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "rtmr1": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "rtmr2": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "compose_hash": "2222222222222222222222222222222222222222222222222222222222222222"
+    },
+    {
+      "name": "three",
+      "mrtd": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "rtmr0": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "rtmr1": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "rtmr2": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "compose_hash": "3333333333333333333333333333333333333333333333333333333333333333"
+    }
+  ],
+  "withdrawn": [
+    "1111111111111111111111111111111111111111111111111111111111111111"
+  ]
+}
+-----BEGIN SSH SIGNATURE-----
+U1NIU0lHAAAAAQAAAFwAAAAac2stc3NoLWVkMjU1MTlAb3BlbnNzaC5jb20AAAAg22snvI
+FJEQTtIs4jki7osDEauLJKwyIwZM4NUOSyrX0AAAAWc3NoOnZveGFnZW50LWFwcHJvdmFs
+cwAAABJ2b3hhZ2VudC1hcHByb3ZhbHMAAAAAAAAABnNoYTUxMgAAAGcAAAAac2stc3NoLW
+VkMjU1MTlAb3BlbnNzaC5jb20AAABAZG0euanuLIRBJVLP8Hm4GW+Y9s6NxAC9Lb6WgGr3
+s2FToNS4YzOdvbP5SBmOOCOxF2XBjwVJU0viYGvSLMwrCgEAAAAH
+-----END SSH SIGNATURE-----

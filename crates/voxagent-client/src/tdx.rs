@@ -7,8 +7,8 @@
 //! 2. The platform's TCB status is one the policy accepts (by default only `UpToDate`).
 //! 3. The TD is not a debug TD (`dcap_qvl` refuses those).
 //! 4. Its measurements (MRTD and RTMR0-2, and RTMR3 when the entry names it) match one of
-//!    the published images: the list compiled into the client ([`published`]), never one
-//!    the server hands out.
+//!    the published images: the list compiled into the client ([`published`]) or a signed
+//!    approval ([`crate::approvals`]), never one the server hands out.
 //! 5. On dstack, when the entry names a compose hash: the event log the server sends
 //!    replays to the quote's RTMR3, and its `compose-hash` event (logged before
 //!    `system-ready`, so by dstack itself and not by the app) is the published one. The
@@ -17,6 +17,8 @@
 //!    the enclave key the client releases its keys to was made inside that TD.
 
 use serde::{Deserialize, Serialize};
+
+use crate::approvals::{Approvals, unix_now};
 
 /// Intel's Provisioning Certification Service.
 pub const INTEL_PCS: &str = "https://api.trustedservices.intel.com";
@@ -63,6 +65,9 @@ pub fn published() -> Vec<TdxMeasurement> {
 pub struct TdxPolicy {
     /// Images to trust. Empty trusts none.
     pub measurements: Vec<TdxMeasurement>,
+    /// Signed approvals to trust beside them; they can also withdraw one. None = only
+    /// `measurements`.
+    pub approvals: Option<Approvals>,
     /// Where collateral comes from ([`INTEL_PCS`] or a PCCS).
     pub collateral_url: String,
     /// TCB statuses to accept (`UpToDate`, `SWHardeningNeeded`, ...).
@@ -74,6 +79,7 @@ impl Default for TdxPolicy {
     fn default() -> Self {
         Self {
             measurements: published(),
+            approvals: None,
             collateral_url: INTEL_PCS.into(),
             accepted_tcb: vec!["UpToDate".into()],
         }
@@ -81,7 +87,8 @@ impl Default for TdxPolicy {
 }
 
 /// Check `raw` (a TDX quote) against `policy` and this session's `report_data`: fetches
-/// collateral, then [`check_with_collateral`].
+/// collateral, and the signed approvals when it is time to, then [`check_with_collateral`].
+/// A quote that fails is checked again when that brings a newer list.
 ///
 /// # Errors
 /// Why the quote is not trusted, in words.
@@ -91,13 +98,24 @@ pub async fn check(
     event_log: Option<&str>,
     report_data: &[u8; 32],
 ) -> Result<(), String> {
-    let collateral = fetch_collateral(&policy.collateral_url, raw)
-        .await
+    let refresh = async |unknown: bool| match &policy.approvals {
+        Some(a) => a.refresh(unknown).await,
+        None => false,
+    };
+    let (collateral, _) = futures_util::join!(
+        fetch_collateral(&policy.collateral_url, raw),
+        refresh(false)
+    );
+    let collateral = collateral
         .map_err(|e| format!("could not fetch Intel's collateral for the quote ({e})"))?;
-    let now = std::time::SystemTime::now()
-        .duration_since(std::time::UNIX_EPOCH)
-        .map_or(0, |d| d.as_secs());
-    check_with_collateral(policy, raw, &collateral, now, event_log, report_data)
+    let judge = || {
+        let now = u64::try_from(unix_now()).unwrap_or(0);
+        check_with_collateral(policy, raw, &collateral, now, event_log, report_data)
+    };
+    match judge() {
+        Err(_) if refresh(true).await => judge(),
+        result => result,
+    }
 }
 
 /// The collateral for a TDX quote whose PCK chain is in the quote (certification data type
@@ -305,19 +323,25 @@ pub fn check_with_collateral(
         .report
         .as_td10()
         .ok_or_else(|| "not a TDX quote".to_string())?;
-    check_report(policy, td, event_log, report_data)
+    match &policy.approvals {
+        Some(a) => {
+            let now = i64::try_from(now).unwrap_or(i64::MAX);
+            let trusted = a.apply(&policy.measurements, now);
+            check_report(&trusted, td, event_log, report_data)
+        }
+        None => check_report(&policy.measurements, td, event_log, report_data),
+    }
 }
 
 /// Steps 4 to 6 on a verified report.
 fn check_report(
-    policy: &TdxPolicy,
+    trusted: &[TdxMeasurement],
     td: &dcap_qvl::quote::TDReport10,
     event_log: Option<&str>,
     report_data: &[u8; 32],
 ) -> Result<(), String> {
     let same = |want: &str, got: &[u8]| want.trim().eq_ignore_ascii_case(&hex(got));
-    let images: Vec<&TdxMeasurement> = policy
-        .measurements
+    let images: Vec<&TdxMeasurement> = trusted
         .iter()
         .filter(|m| {
             same(&m.mrtd, &td.mr_td)
@@ -505,6 +529,7 @@ mod tests {
     fn policy(m: Vec<TdxMeasurement>) -> TdxPolicy {
         TdxPolicy {
             measurements: m,
+            approvals: None,
             collateral_url: INTEL_PCS.into(),
             // The sample platform is not up to date; its status is tested separately.
             accepted_tcb: vec![
@@ -557,6 +582,34 @@ mod tests {
     }
 
     #[test]
+    fn a_kept_approval_list_is_applied_to_the_quote() {
+        let (c, now) = collateral();
+        let (m, _) = sample();
+        let cache = std::env::temp_dir().join(format!("voxagent-tdx-{}", std::process::id()));
+        std::fs::write(&cache, include_str!("../tests/data/approvals/list.txt"))
+            .unwrap_or_else(|e| panic!("{e}"));
+        let judge = |compose: &str| {
+            let mut m = m.clone();
+            m.compose_hash = Some(compose.repeat(64));
+            let mut p = policy(vec![m]);
+            p.approvals = Some(Approvals {
+                keys: include_str!("../tests/data/approvals/keys.txt")
+                    .lines()
+                    .map(String::from)
+                    .collect(),
+                url: String::new(),
+                cache: cache.clone(),
+            });
+            check_with_collateral(&p, QUOTE, &c, now, None, &[0u8; 32]).unwrap_err()
+        };
+        // The image is known, so the check goes on to its app; the same entry withdrawn by
+        // the list is as good as absent.
+        assert!(judge("5").contains("did not prove which app"));
+        assert!(judge("1").contains("not on the published list"));
+        let _ = std::fs::remove_file(&cache);
+    }
+
+    #[test]
     fn a_platform_that_is_not_up_to_date_is_refused_by_default() {
         let (c, now) = collateral();
         let (m, _) = sample();
@@ -601,8 +654,6 @@ mod tests {
 
     #[test]
     fn the_published_list_parses() {
-        // Empty until the first production image; it must still parse.
-        let _ = published();
         assert!(serde_json::from_str::<Published>(include_str!("../measurements.json")).is_ok());
     }
 

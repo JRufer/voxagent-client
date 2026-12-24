@@ -24,8 +24,8 @@ Exact byte formats are in the crate docs (`content`, `wrap`, `session`, `sealed`
 Production servers send Intel TDX quotes. `QuotePolicy::Tdx` checks the quote's signature
 chain to Intel's root with `dcap-qvl` (collateral fetched from Intel PCS or a PCCS you name),
 refuses out-of-date TCB levels by default, checks the report data, and accepts only the
-measurements published in `crates/voxagent-client/measurements.json`. That list is empty until
-the first production image is published, so no production server is trusted yet.
+builds compiled in (`crates/voxagent-client/measurements.json`) and, with
+`TdxPolicy::approvals`, those in the signed public list [`approvals/current.txt`](approvals/README.md).
 On dstack (Phala Cloud) an entry can also name a `compose_hash`: the client replays the event
 log the server sends to the quote's RTMR3 and matches the compose hash dstack logged.
 `cargo run -p voxagent-client --example measure -- <url> <name>` prints a running server's

@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "serial": 1,
+  "issued": "2026-12-24T06:43:21Z",
+  "expires": "2027-03-24T06:43:21Z",
+  "builds": [
+    {
+      "name": "voxagent production (phala) ac78ff9",
+      "mrtd": "2a674327c50218dba880066b349b8d559d749ed68dce33fd651c184a877d084b07a9e583767a7ad5da13ed91deec2b70",
+      "rtmr0": "027b610ab0555482f8a3868524093bdf3cdbe2539f81dfeeb886864654cb2fe3422f7fc36d4bab6fa46683aad11d1ba7",
+      "rtmr1": "21d36d7a206505748362d8d6621add7d1ffd286f9f0621a9186f78f4cf83d7534453349f8ba88e4855e43c083628c33a",
+      "rtmr2": "d234c5ee806a40c0290470f72eba805ef56d002a03b671b663370d9567a4fde7e0e9b16860a12bf4c5bbafa75f5a85a6",
+      "compose_hash": "076aebe95ff932841745279a16bdc1b90b325bab76af094d2b6f853d991ff671"
+    },
+    {
+      "name": "voxagent production (phala) d9f474f",
+      "mrtd": "2a674327c50218dba880066b349b8d559d749ed68dce33fd651c184a877d084b07a9e583767a7ad5da13ed91deec2b70",
+      "rtmr0": "027b610ab0555482f8a3868524093bdf3cdbe2539f81dfeeb886864654cb2fe3422f7fc36d4bab6fa46683aad11d1ba7",
+      "rtmr1": "21d36d7a206505748362d8d6621add7d1ffd286f9f0621a9186f78f4cf83d7534453349f8ba88e4855e43c083628c33a",
+      "rtmr2": "d234c5ee806a40c0290470f72eba805ef56d002a03b671b663370d9567a4fde7e0e9b16860a12bf4c5bbafa75f5a85a6",
+      "compose_hash": "015e5b20122dc98b5e2f8337d1fb7864b12f98f4af71972d6489db9310196b52"
+    },
+    {
+      "name": "voxagent production (phala) d9f474f tdx.small",
+      "mrtd": "2a674327c50218dba880066b349b8d559d749ed68dce33fd651c184a877d084b07a9e583767a7ad5da13ed91deec2b70",
+      "rtmr0": "68102e7b524af310f7b7d426ce75481e36c40f5d513a9009c046e9d37e31551f0134d954b496a3357fd61d03f07ffe96",
+      "rtmr1": "21d36d7a206505748362d8d6621add7d1ffd286f9f0621a9186f78f4cf83d7534453349f8ba88e4855e43c083628c33a",
+      "rtmr2": "d234c5ee806a40c0290470f72eba805ef56d002a03b671b663370d9567a4fde7e0e9b16860a12bf4c5bbafa75f5a85a6",
+      "compose_hash": "015e5b20122dc98b5e2f8337d1fb7864b12f98f4af71972d6489db9310196b52"
+    },
+    {
+      "name": "voxagent production (phala) 0e4d625",
+      "mrtd": "2a674327c50218dba880066b349b8d559d749ed68dce33fd651c184a877d084b07a9e583767a7ad5da13ed91deec2b70",
+      "rtmr0": "027b610ab0555482f8a3868524093bdf3cdbe2539f81dfeeb886864654cb2fe3422f7fc36d4bab6fa46683aad11d1ba7",
+      "rtmr1": "21d36d7a206505748362d8d6621add7d1ffd286f9f0621a9186f78f4cf83d7534453349f8ba88e4855e43c083628c33a",
+      "rtmr2": "d234c5ee806a40c0290470f72eba805ef56d002a03b671b663370d9567a4fde7e0e9b16860a12bf4c5bbafa75f5a85a6",
+      "compose_hash": "713dad2598affac1bbcc7de3f166d5decaf42be26af3ce46de1407254853b7a1"
+    },
+    {
+      "name": "voxagent production (phala) 0e4d625 tdx.small",
+      "mrtd": "2a674327c50218dba880066b349b8d559d749ed68dce33fd651c184a877d084b07a9e583767a7ad5da13ed91deec2b70",
+      "rtmr0": "68102e7b524af310f7b7d426ce75481e36c40f5d513a9009c046e9d37e31551f0134d954b496a3357fd61d03f07ffe96",
+      "rtmr1": "21d36d7a206505748362d8d6621add7d1ffd286f9f0621a9186f78f4cf83d7534453349f8ba88e4855e43c083628c33a",
+      "rtmr2": "d234c5ee806a40c0290470f72eba805ef56d002a03b671b663370d9567a4fde7e0e9b16860a12bf4c5bbafa75f5a85a6",
+      "compose_hash": "713dad2598affac1bbcc7de3f166d5decaf42be26af3ce46de1407254853b7a1"
+    }
+  ],
+  "withdrawn": []
+}
+-----BEGIN SSH SIGNATURE-----
+U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgwtAuvjCJAt07kIrcX9gq7mhjGO
+O4GLs0kTEvIDTSQEAAAAASdm94YWdlbnQtYXBwcm92YWxzAAAAAAAAAAZzaGE1MTIAAABT
+AAAAC3NzaC1lZDI1NTE5AAAAQEEHQMuw98Hs0lY98YJOJeHAvlXKSUyjQl3gL6zWV/uVbl
+BaoZl7xvsLSZ4Qxjd+D8OmsFQ0PMi6yLRBblmMNgU=
+-----END SSH SIGNATURE-----

@@ -1,54 +1,6 @@
 {
-  "comment": "Published measurements of voxagent's production images. A client trusts a TDX quote only when its MRTD and RTMR0-2 (and RTMR3, or the dstack compose hash, when given) match one entry. Added with each release of the service; how they are made is in the service repository.",
+  "comment": "Production images of voxagent compiled into the client: the one running and the one before it, for going back. Newer ones are approved in approvals/current.txt, signed. A client trusts a TDX quote only when its MRTD and RTMR0-2 (and RTMR3, or the dstack compose hash, when given) match one entry.",
   "tdx": [
-    {
-      "name": "voxagent test (phala)",
-      "mrtd": "2a674327c50218dba880066b349b8d559d749ed68dce33fd651c184a877d084b07a9e583767a7ad5da13ed91deec2b70",
-      "rtmr0": "027b610ab0555482f8a3868524093bdf3cdbe2539f81dfeeb886864654cb2fe3422f7fc36d4bab6fa46683aad11d1ba7",
-      "rtmr1": "21d36d7a206505748362d8d6621add7d1ffd286f9f0621a9186f78f4cf83d7534453349f8ba88e4855e43c083628c33a",
-      "rtmr2": "d234c5ee806a40c0290470f72eba805ef56d002a03b671b663370d9567a4fde7e0e9b16860a12bf4c5bbafa75f5a85a6",
-      "compose_hash": "36d99e39d89230d96e8e4228918be107614a2616b4f934fe8fc42d17e1574c48"
-    },
-    {
-      "name": "voxagent test (phala) 406a537",
-      "mrtd": "2a674327c50218dba880066b349b8d559d749ed68dce33fd651c184a877d084b07a9e583767a7ad5da13ed91deec2b70",
-      "rtmr0": "027b610ab0555482f8a3868524093bdf3cdbe2539f81dfeeb886864654cb2fe3422f7fc36d4bab6fa46683aad11d1ba7",
-      "rtmr1": "21d36d7a206505748362d8d6621add7d1ffd286f9f0621a9186f78f4cf83d7534453349f8ba88e4855e43c083628c33a",
-      "rtmr2": "d234c5ee806a40c0290470f72eba805ef56d002a03b671b663370d9567a4fde7e0e9b16860a12bf4c5bbafa75f5a85a6",
-      "compose_hash": "377127150a0c02126eeddab11f51603d969ba7dec5e36eed7052be42c3b40cab"
-    },
-    {
-      "name": "voxagent test (phala) ff1c892",
-      "mrtd": "2a674327c50218dba880066b349b8d559d749ed68dce33fd651c184a877d084b07a9e583767a7ad5da13ed91deec2b70",
-      "rtmr0": "027b610ab0555482f8a3868524093bdf3cdbe2539f81dfeeb886864654cb2fe3422f7fc36d4bab6fa46683aad11d1ba7",
-      "rtmr1": "21d36d7a206505748362d8d6621add7d1ffd286f9f0621a9186f78f4cf83d7534453349f8ba88e4855e43c083628c33a",
-      "rtmr2": "d234c5ee806a40c0290470f72eba805ef56d002a03b671b663370d9567a4fde7e0e9b16860a12bf4c5bbafa75f5a85a6",
-      "compose_hash": "8fb93e1be012ccf0a6550a05611e54b1eeb43501820c61241545266d7f8d9782"
-    },
-    {
-      "name": "voxagent production (phala) 0093435",
-      "mrtd": "2a674327c50218dba880066b349b8d559d749ed68dce33fd651c184a877d084b07a9e583767a7ad5da13ed91deec2b70",
-      "rtmr0": "027b610ab0555482f8a3868524093bdf3cdbe2539f81dfeeb886864654cb2fe3422f7fc36d4bab6fa46683aad11d1ba7",
-      "rtmr1": "21d36d7a206505748362d8d6621add7d1ffd286f9f0621a9186f78f4cf83d7534453349f8ba88e4855e43c083628c33a",
-      "rtmr2": "d234c5ee806a40c0290470f72eba805ef56d002a03b671b663370d9567a4fde7e0e9b16860a12bf4c5bbafa75f5a85a6",
-      "compose_hash": "728f934aeac8bcdadba3c110c136defbf48070c4ce6148149310ddf38d3be75d"
-    },
-    {
-      "name": "voxagent production (phala) 2fa4fd1",
-      "mrtd": "2a674327c50218dba880066b349b8d559d749ed68dce33fd651c184a877d084b07a9e583767a7ad5da13ed91deec2b70",
-      "rtmr0": "027b610ab0555482f8a3868524093bdf3cdbe2539f81dfeeb886864654cb2fe3422f7fc36d4bab6fa46683aad11d1ba7",
-      "rtmr1": "21d36d7a206505748362d8d6621add7d1ffd286f9f0621a9186f78f4cf83d7534453349f8ba88e4855e43c083628c33a",
-      "rtmr2": "d234c5ee806a40c0290470f72eba805ef56d002a03b671b663370d9567a4fde7e0e9b16860a12bf4c5bbafa75f5a85a6",
-      "compose_hash": "fea5e9542fd53805f069bb3a2f3a6ce4acf7c9ac8ca4cef04c80198730ad21ff"
-    },
-    {
-      "name": "voxagent production (phala) 2fa4fd1 b",
-      "mrtd": "2a674327c50218dba880066b349b8d559d749ed68dce33fd651c184a877d084b07a9e583767a7ad5da13ed91deec2b70",
-      "rtmr0": "027b610ab0555482f8a3868524093bdf3cdbe2539f81dfeeb886864654cb2fe3422f7fc36d4bab6fa46683aad11d1ba7",
-      "rtmr1": "21d36d7a206505748362d8d6621add7d1ffd286f9f0621a9186f78f4cf83d7534453349f8ba88e4855e43c083628c33a",
-      "rtmr2": "d234c5ee806a40c0290470f72eba805ef56d002a03b671b663370d9567a4fde7e0e9b16860a12bf4c5bbafa75f5a85a6",
-      "compose_hash": "5f3d5c19040c557245fce4e80f4a57857769a7655647cc4825d4a965f74f51e2"
-    },
     {
       "name": "voxagent production (phala) ac78ff9",
       "mrtd": "2a674327c50218dba880066b349b8d559d749ed68dce33fd651c184a877d084b07a9e583767a7ad5da13ed91deec2b70",

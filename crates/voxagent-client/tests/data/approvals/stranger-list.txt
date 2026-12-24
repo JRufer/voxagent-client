@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "serial": 2,
+  "issued": "2026-12-01T00:00:00Z",
+  "expires": "2027-03-01T00:00:00Z",
+  "builds": [
+    {
+      "name": "two",
+      "mrtd": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "rtmr0": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "rtmr1": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "rtmr2": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "compose_hash": "2222222222222222222222222222222222222222222222222222222222222222"
+    }
+  ],
+  "withdrawn": [
+    "1111111111111111111111111111111111111111111111111111111111111111"
+  ]
+}
+-----BEGIN SSH SIGNATURE-----
+U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAglZdq9vo3aR4muxZR4vsY4caLzB
+ktdNjBssj/q7jOv+IAAAASdm94YWdlbnQtYXBwcm92YWxzAAAAAAAAAAZzaGE1MTIAAABT
+AAAAC3NzaC1lZDI1NTE5AAAAQLixK8dO8uY3JCmh2GanzJsXH23bIN75xp9ul6YwVY5t6C
+dzj5VR4BRrRKRmPgNekI4tuqsIZRJjcnpgW6tJzw8=
+-----END SSH SIGNATURE-----
